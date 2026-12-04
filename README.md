@@ -28,3 +28,10 @@ the output honest at the cost of losing the occasional recoverable entry.
 Ties are stable: entries with equal q-values keep their original order, so
 the server's own ordering survives. A wildcard is returned as the literal
 tag `"*"` with its q-value; the caller decides how to interpret it.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
